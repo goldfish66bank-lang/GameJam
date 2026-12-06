@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://2vfau40yftuq"]
+
+[ext_resource type="PackedScene" uid="uid://cttjapdlct33a" path="res://scenes/player.tscn" id="1_0wfyh"]
+[ext_resource type="Script" uid="uid://bqjdov3856ux7" path="res://scripts/main.gd" id="1_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://cgen4f4t1i3w6" path="res://scenes/hud.tscn" id="2_tbgi4"]
+[ext_resource type="PackedScene" path="res://scenes/enemy_drowned.tscn" id="5_drowned"]
+[ext_resource type="PackedScene" path="res://scenes/boss.tscn" id="6_boss"]
+[ext_resource type="PackedScene" path="res://scenes/enemy_rat.tscn" id="7_rat"]
+[ext_resource type="PackedScene" path="res://scenes/enemy_crawler.tscn" id="8_crawler"]
+[ext_resource type="Script" uid="uid://bwei0785lqph6" path="res://scripts/level.gd" id="9_level"]
+[ext_resource type="PackedScene" path="res://scenes/scroll_pickup.tscn" id="10_scroll"]
+[ext_resource type="Texture2D" uid="uid://dwyix5gov5oj" path="res://textures/ui/scroll_1_drowned.png" id="11_card1"]
+[ext_resource type="Texture2D" uid="uid://cce1nnbl3rtew" path="res://textures/ui/scroll_2_rat.png" id="12_card2"]
+[ext_resource type="Texture2D" uid="uid://cq4vsv7yxourp" path="res://textures/ui/scroll_3_crawler.png" id="13_card3"]
+[ext_resource type="AudioStream" uid="uid://be2vrmw8sgwq5" path="res://music/490585__solarphasing__dark-cave-background-2.wav" id="14_a8y0u"]
+[ext_resource type="Texture2D" uid="uid://3qtgi0hvr408" path="res://textures/ui/scroll_4_boss.png" id="14_card4"]
+
+[node name="Main" type="Node2D" unique_id=155927421]
+script = ExtResource("1_jyhfs")
+
+[node name="Level" type="Node2D" parent="." unique_id=679605689]
+script = ExtResource("9_level")
+
+[node name="HUD" parent="." unique_id=1380458026 instance=ExtResource("2_tbgi4")]
+
+[node name="Player" parent="." unique_id=936561120 instance=ExtResource("1_0wfyh")]
+position = Vector2(240, 240)
+
+[node name="Drowned1" parent="." unique_id=721535189 instance=ExtResource("5_drowned")]
+position = Vector2(752, 256)
+
+[node name="Drowned2" parent="." unique_id=593325690 instance=ExtResource("5_drowned")]
+position = Vector2(1008, 432)
+
+[node name="Drowned3" parent="." unique_id=447195818 instance=ExtResource("5_drowned")]
+position = Vector2(272, 816)
+
+[node name="Rat1" parent="." unique_id=1307113023 instance=ExtResource("7_rat")]
+position = Vector2(464, 528)
+
+[node name="Rat2" parent="." unique_id=1193359194 instance=ExtResource("7_rat")]
+position = Vector2(528, 544)
+
+[node name="Rat3" parent="." unique_id=1145815305 instance=ExtResource("7_rat")]
+position = Vector2(592, 896)
+
+[node name="Rat4" parent="." unique_id=457597203 instance=ExtResource("7_rat")]
+position = Vector2(1568, 560)
+
+[node name="Crawler1" parent="." unique_id=1742317804 instance=ExtResource("8_crawler")]
+position = Vector2(1056, 144)
+
+[node name="Crawler2" parent="." unique_id=878406398 instance=ExtResource("8_crawler")]
+position = Vector2(1488, 272)
+
+[node name="Crawler3" parent="." unique_id=991603491 instance=ExtResource("8_crawler")]
+position = Vector2(896, 656)
+
+[node name="Boss" parent="." unique_id=801222744 instance=ExtResource("6_boss")]
+position = Vector2(1472, 880)
+
+[node name="Scroll1" parent="." unique_id=1142073505 instance=ExtResource("10_scroll")]
+position = Vector2(304, 272)
+image = ExtResource("11_card1")
+
+[node name="Scroll2" parent="." unique_id=709495168 instance=ExtResource("10_scroll")]
+position = Vector2(720, 528)
+image = ExtResource("12_card2")
+
+[node name="Scroll3" parent="." unique_id=2112098792 instance=ExtResource("10_scroll")]
+position = Vector2(1008, 560)
+image = ExtResource("13_card3")
+
+[node name="Scroll4" parent="." unique_id=801146197 instance=ExtResource("10_scroll")]
+position = Vector2(1584, 688)
+image = ExtResource("14_card4")
+
+[node name="Ambient" type="AudioStreamPlayer" parent="." unique_id=382492249]
+stream = ExtResource("14_a8y0u")
+volume_db = -6.19
+autoplay = true

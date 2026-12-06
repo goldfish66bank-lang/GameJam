@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/wall_lantern.gd" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://animations/lantern.tres" id="2_frames"]
+[ext_resource type="Texture2D" path="res://textures/light/light_soft.png" id="3_light"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_unshaded"]
+light_mode = 1
+
+[node name="WallLantern" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+material = SubResource("CanvasItemMaterial_unshaded")
+sprite_frames = ExtResource("2_frames")
+animation = &"burn"
+
+[node name="Light" type="PointLight2D" parent="."]
+position = Vector2(0, 24)
+shadow_enabled = true
+shadow_filter = 1
+texture = ExtResource("3_light")

@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://borso0q51hkrw"]
+
+[ext_resource type="Script" uid="uid://dxb4x0jua0fmr" path="res://scripts/boss.gd" id="1_boss"]
+[ext_resource type="Script" uid="uid://daa85e8y4en6h" path="res://scripts/health.gd" id="2_health"]
+[ext_resource type="Script" uid="uid://l7dqs7vcgkev" path="res://scripts/attack_area.gd" id="3_area"]
+[ext_resource type="SpriteFrames" uid="uid://d3bvd3ugje5hq" path="res://animations/boss.tres" id="4_frames"]
+[ext_resource type="Texture2D" uid="uid://cdhyoxlexd6ao" path="res://textures/light/light_soft.png" id="5_light"]
+[ext_resource type="AudioStream" uid="uid://p1ts17h1bhio" path="res://music/sfx/boss/BossMusic.wav" id="6_wqpjq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 40.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_slash"]
+size = Vector2(66, 120)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_charge"]
+radius = 52.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_slam"]
+radius = 140.0
+
+[node name="Boss" type="CharacterBody2D" unique_id=2087468521]
+collision_layer = 4
+collision_mask = 7
+motion_mode = 1
+script = ExtResource("1_boss")
+move_speed = 70.0
+aggro_range = 320.0
+stop_distance = 72.0
+attack_range = 85.0
+attack_cooldown = 1.0
+can_stagger = false
+knockback_force = 0.0
+draw_health_bar = false
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1373279772]
+sprite_frames = ExtResource("4_frames")
+animation = &"idle"
+autoplay = "idle"
+offset = Vector2(-8, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=622271366]
+shape = SubResource("CircleShape2D_body")
+
+[node name="Health" type="Node" parent="." unique_id=86092286]
+script = ExtResource("2_health")
+max_health = 400.0
+
+[node name="Pivot" type="Node2D" parent="." unique_id=95182224]
+
+[node name="SlashArea" type="Area2D" parent="Pivot" unique_id=485535903]
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("3_area")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pivot/SlashArea" unique_id=2128586374]
+position = Vector2(52, 0)
+shape = SubResource("RectangleShape2D_slash")
+
+[node name="ChargeArea" type="Area2D" parent="Pivot" unique_id=1286467537]
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("3_area")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pivot/ChargeArea" unique_id=1555198938]
+shape = SubResource("CircleShape2D_charge")
+
+[node name="SlamArea" type="Area2D" parent="Pivot" unique_id=63486066]
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("3_area")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pivot/SlamArea" unique_id=152990370]
+shape = SubResource("CircleShape2D_slam")
+
+[node name="Aura" type="PointLight2D" parent="." unique_id=1133562990]
+color = Color(1, 0.3, 0.18, 1)
+energy = 0.8
+shadow_enabled = true
+shadow_filter = 1
+texture = ExtResource("5_light")
+texture_scale = 1.1
+
+[node name="BossMusic" type="AudioStreamPlayer" parent="." unique_id=455766341]
+stream = ExtResource("6_wqpjq")

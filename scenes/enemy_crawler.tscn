@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://bm473v5b4hkbb"]
+
+[ext_resource type="Script" uid="uid://cbccyckx3yxe2" path="res://scripts/enemy.gd" id="1_enemy"]
+[ext_resource type="Script" uid="uid://daa85e8y4en6h" path="res://scripts/health.gd" id="2_health"]
+[ext_resource type="Script" uid="uid://l7dqs7vcgkev" path="res://scripts/attack_area.gd" id="3_area"]
+[ext_resource type="SpriteFrames" uid="uid://dd16wfxjrvxxl" path="res://animations/bone_crawler.tres" id="4_frames"]
+[ext_resource type="AudioStream" uid="uid://boymhbt6grl07" path="res://music/sfx/player/Walkman.wav" id="5_3lfsf"]
+[ext_resource type="AudioStream" uid="uid://da2ooibfc25d5" path="res://music/sfx/crawler/zvuk-skeleta-9.mp3" id="5_e8vmy"]
+[ext_resource type="AudioStream" uid="uid://meuvm30ojs74" path="res://music/sfx/drowned/Drownedpunch.wav" id="6_33hdp"]
+[ext_resource type="AudioStream" uid="uid://glo0tuoobpod" path="res://music/sfx/crawler/CrawlerDie.wav" id="6_npe4l"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 17.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hit"]
+size = Vector2(36, 46)
+
+[node name="BoneCrawler" type="CharacterBody2D" unique_id=1385537753]
+collision_layer = 4
+collision_mask = 7
+motion_mode = 1
+script = ExtResource("1_enemy")
+move_speed = 70.0
+stop_distance = 36.0
+attack_range = 50.0
+attack_damage = 12.0
+attack_windup = 0.5
+attack_recover = 0.6
+attack_lunge = 180.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=689951332]
+sprite_frames = ExtResource("4_frames")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=472994149]
+shape = SubResource("CircleShape2D_body")
+
+[node name="Health" type="Node" parent="." unique_id=1836927552]
+script = ExtResource("2_health")
+max_health = 50.0
+
+[node name="Pivot" type="Node2D" parent="." unique_id=566114827]
+
+[node name="Hitbox" type="Area2D" parent="Pivot" unique_id=719510901]
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("3_area")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pivot/Hitbox" unique_id=203446765]
+position = Vector2(38, 0)
+shape = SubResource("RectangleShape2D_hit")
+
+[node name="TakeDamage" type="AudioStreamPlayer" parent="." unique_id=1097582129]
+stream = ExtResource("5_e8vmy")
+
+[node name="Die" type="AudioStreamPlayer" parent="." unique_id=2023153199]
+stream = ExtResource("6_npe4l")
+
+[node name="Walk" type="AudioStreamPlayer" parent="." unique_id=1209773124]
+stream = ExtResource("5_3lfsf")
+
+[node name="Hit" type="AudioStreamPlayer" parent="." unique_id=642201315]
+stream = ExtResource("6_33hdp")

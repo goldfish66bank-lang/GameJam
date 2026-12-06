@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/scroll_pickup.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://textures/props/scroll.png" id="2_tex"]
+[ext_resource type="Texture2D" path="res://textures/light/light_soft.png" id="3_light"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_zone"]
+radius = 44.0
+
+[node name="ScrollPickup" type="Area2D"]
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_zone")
+
+[node name="Light" type="PointLight2D" parent="."]
+color = Color(1, 0.72, 0.4, 1)
+energy = 0.75
+texture = ExtResource("3_light")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_tex")
+
+[node name="Prompt" type="Label" parent="."]
+visible = false
+offset_left = -70.0
+offset_top = -44.0
+offset_right = 70.0
+offset_bottom = -22.0
+theme_override_colors/font_color = Color(1, 0.92, 0.65, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 16
+text = "E — прочитать"
+horizontal_alignment = 1

@@ -1,0 +1,53 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://njmgbu6g53jx"]
+
+[ext_resource type="Texture2D" uid="uid://vy42tmv5i6wj" path="res://textures/props/wall_lantern_sheet.png" id="1_sheet"]
+
+[sub_resource type="AtlasTexture" id="lantern_0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="lantern_1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="lantern_2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="lantern_3"]
+atlas = ExtResource("1_sheet")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="lantern_4"]
+atlas = ExtResource("1_sheet")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="lantern_5"]
+atlas = ExtResource("1_sheet")
+region = Rect2(160, 0, 32, 32)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("lantern_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("lantern_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("lantern_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("lantern_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("lantern_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("lantern_5")
+}],
+"loop": 1,
+"name": &"burn",
+"speed": 8.0
+}]

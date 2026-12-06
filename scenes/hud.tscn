@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://cgen4f4t1i3w6"]
+
+[ext_resource type="Script" uid="uid://g515e6d81rlj" path="res://scripts/hud.gd" id="1_ahhtf"]
+[ext_resource type="Texture2D" path="res://textures/ui/hp_frame.png" id="2_hpframe"]
+[ext_resource type="Texture2D" path="res://textures/ui/stamina_frame.png" id="3_stframe"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hpbg"]
+bg_color = Color(0.16, 0.05, 0.05, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hpfill"]
+bg_color = Color(0.78, 0.12, 0.12, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bossfill"]
+bg_color = Color(0.72, 0.1, 0.35, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_slot"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hpfill2"]
+bg_color = Color(0.78, 0.12, 0.12, 1)
+border_width_bottom = 3
+border_color = Color(0.5, 0.07, 0.07, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_stfill2"]
+bg_color = Color(0.96, 0.76, 0.26, 1)
+border_width_bottom = 3
+border_color = Color(0.7, 0.5, 0.12, 1)
+
+[node name="HUD" type="CanvasLayer" unique_id=1380458026]
+script = ExtResource("1_ahhtf")
+
+[node name="HealthFrame" type="TextureRect" parent="."]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 328.0
+offset_bottom = 52.0
+mouse_filter = 2
+texture = ExtResource("2_hpframe")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="StaminaFrame" type="TextureRect" parent="."]
+offset_left = 8.0
+offset_top = 56.0
+offset_right = 328.0
+offset_bottom = 98.0
+mouse_filter = 2
+texture = ExtResource("3_stframe")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="HealthBar" type="ProgressBar" parent="."]
+offset_left = 64.0
+offset_top = 20.0
+offset_right = 308.0
+offset_bottom = 34.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxEmpty_slot")
+theme_override_styles/fill = SubResource("StyleBoxFlat_hpfill2")
+value = 100.0
+show_percentage = false
+
+[node name="StaminaBar" type="ProgressBar" parent="." unique_id=330912383]
+offset_left = 60.0
+offset_top = 70.0
+offset_right = 308.0
+offset_bottom = 84.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxEmpty_slot")
+theme_override_styles/fill = SubResource("StyleBoxFlat_stfill2")
+value = 100.0
+show_percentage = false
+
+[node name="BossName" type="Label" parent="."]
+visible = false
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -250.0
+offset_top = -76.0
+offset_right = 250.0
+offset_bottom = -48.0
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+
+[node name="BossBar" type="ProgressBar" parent="."]
+visible = false
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -250.0
+offset_top = -44.0
+offset_right = 250.0
+offset_bottom = -30.0
+theme_override_styles/background = SubResource("StyleBoxFlat_hpbg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_bossfill")
+value = 100.0
+show_percentage = false
+
+[node name="Message" type="Label" parent="."]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 56
+horizontal_alignment = 1
+vertical_alignment = 1

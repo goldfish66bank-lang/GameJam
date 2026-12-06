@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://cfv6coxeoo031"]
+
+[ext_resource type="Script" uid="uid://qvv6yq5535fy" path="res://scripts/menu.gd" id="1_menu"]
+[ext_resource type="Texture2D" uid="uid://dgfj8jvwl02f4" path="res://textures/menu/menu_00.png" id="2_f0"]
+[ext_resource type="AudioStream" uid="uid://ss5vyegq2v2e" path="res://music/770379__hushless__cave-ambience-loop.wav" id="3_con2f"]
+
+[node name="Menu" type="Control" unique_id=1528849166]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="Backdrop" type="Control" parent="." unique_id=352904811]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="FrameA" type="TextureRect" parent="Backdrop" unique_id=166346350]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_f0")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="FrameB" type="TextureRect" parent="Backdrop" unique_id=346852975]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="MenuBox" type="VBoxContainer" parent="." unique_id=46685506]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 72.0
+offset_top = 10.0
+offset_right = 352.0
+offset_bottom = 230.0
+grow_vertical = 2
+theme_override_constants/separation = 14
+
+[node name="PlayButton" type="Button" parent="MenuBox" unique_id=126194530]
+layout_mode = 2
+text = "Играть"
+
+[node name="TutorialButton" type="Button" parent="MenuBox" unique_id=112196612]
+layout_mode = 2
+text = "Обучение"
+
+[node name="QuitButton" type="Button" parent="MenuBox" unique_id=627089098]
+layout_mode = 2
+text = "Выход"
+
+[node name="TutorialPanel" type="PanelContainer" parent="." unique_id=790229685]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380.0
+offset_top = -290.0
+offset_right = 380.0
+offset_bottom = 290.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="TutorialPanel" unique_id=370517194]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="TutorialPanel/Margin" unique_id=862610745]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TutorialText" type="RichTextLabel" parent="TutorialPanel/Margin/VBox" unique_id=1723332936]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 20
+theme_override_font_sizes/bold_font_size = 20
+bbcode_enabled = true
+
+[node name="BackButton" type="Button" parent="TutorialPanel/Margin/VBox" unique_id=1829852688]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Назад"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=293059224]
+stream = ExtResource("3_con2f")
+volume_db = -13.619
+autoplay = true
